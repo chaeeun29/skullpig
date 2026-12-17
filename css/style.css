@@ -366,7 +366,7 @@ header .mega-menu {
   background-color: #fff;
 
   transform: translateY(0);
-  padding: 20px 260px;
+  padding: 20px calc(clamp(160px, 14.8vw, 284px) - 24px);
   height: 400px;
   box-sizing: border-box;
   border-top: 1px solid #e5e5e5;
@@ -381,7 +381,7 @@ header .mega-menu__panel {
 }
 
 header .mega-menu__panel .menu-col {
-  width: 300px;
+  width: clamp(200px, 15.625vw, 300px);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -421,6 +421,14 @@ header .men .menu-banner {
   padding-left: 100px;
 }
 
+header .mega-menu__panel .menu-banner .img-box img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  aspect-ratio: 220 / 250;
+  object-fit: cover;
+}
+
 header .mega-menu__panel .menu-banner:hover .txt span {
   color: #111;
   font-weight: 600;
@@ -450,11 +458,30 @@ header  .mega-menu__panel .menu-banner .txt a:hover {
   font-weight: 600;
 }
 
+header .mega-menu .best,
+header .mega-menu .sale {
+  gap: clamp(12px, 1.25vw, 24px);
+}
+
 header .mega-menu .best .menu-banner,
 header .mega-menu .sale .menu-banner {
   display: flex;
   flex-direction: column;
   align-items: start;
+  flex: 1;
+  min-width: 0;
+}
+
+header .mega-menu .best .img-box,
+header .mega-menu .sale .img-box {
+  width: 100%;
+  max-width: 220px;
+}
+
+header .mega-menu .best .menu-col,
+header .mega-menu .sale .menu-col {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 header .mega-menu .best .menu-col a,
@@ -2070,6 +2097,22 @@ h2.title {
 }
 
 /* 테블릿  */
+@media (max-width: 1100px) {
+  header .mega-menu .best .menu-col a, 
+  header .mega-menu .sale .menu-col a,
+  header .mega-menu__panel .menu-banner .txt p {
+    font-size: 14px;
+  }
+
+  header .mega-menu__panel .menu-banner .txt span {
+    font-size: 12px;
+  }
+
+  header .mega-menu__panel .menu-banner .txt {
+    gap: 10px;
+  }
+}
+
 @media (max-width: 1024px) {
 
   header {
